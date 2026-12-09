@@ -74,11 +74,11 @@ async function main() {
             const oldBookmarks = await page.evaluate(() => ['HR001~ext', 'HR019~extra', 'HR110~extra'].map(id => byId(id).example));
             stagedBuild = release;
             await page.evaluate(() => window.hrFluentCheckVersion(true));
-            await page.waitForFunction(() => typeof DB !== 'undefined' && DB.version === '18.2.0');
+            await page.waitForFunction(() => typeof DB !== 'undefined' && DB.version === '18.2.3');
             await workerInControl(page);
             await page.waitForFunction(async () => {
                 const keys = (await caches.keys()).filter(key => key.startsWith('hrf-scope:%2Fhr-fluent-staging%2F:'));
-                return keys.length === 1 && keys[0].includes('hr-fluent-v18-2-0-release-');
+                return keys.length === 1 && keys[0].includes('hr-fluent-v18-2-3-release-');
             });
             const state = await page.evaluate(() => ({
                 bookmarks: ['HR001~ext', 'HR019~extra', 'HR110~extra'].map(id => byId(id).example),
@@ -90,7 +90,7 @@ async function main() {
             assert.equal(state.storage.words.HR001.favorite, true);
             assert.deepEqual(state.storage.phrases, ['HR001']);
             assert.deepEqual(state.storage.sentences, ['HR001~ext', 'HR019~extra', 'HR110~extra']);
-            console.log('PASS V18.1.9 -> V18.2.0 update with controlled old service worker and preserved progress/bookmarks');
+            console.log('PASS V18.1.9 -> V18.2.3 update with controlled old service worker and preserved progress/bookmarks');
         } else {
             await page.goto(origin + stage);
             await workerInControl(page);
@@ -148,10 +148,10 @@ async function main() {
         assert.equal(await desktop.evaluate(() => DB.words.length), 650);
         await context.setOffline(true);
         await desktop.goto(origin + prod);
-        await desktop.waitForFunction(() => typeof DB !== 'undefined' && DB.version === '18.2.0');
+        await desktop.waitForFunction(() => typeof DB !== 'undefined' && DB.version === '18.2.3');
         await workerInControl(page);
         await page.goto(origin + stage);
-        await page.waitForFunction(() => typeof DB !== 'undefined' && DB.version === '18.2.0');
+        await page.waitForFunction(() => typeof DB !== 'undefined' && DB.version === '18.2.3');
         console.log('PASS desktop search, production/staging storage isolation and offline navigation on both scopes');
 
         const noScript = await browser.newContext({ javaScriptEnabled: false });

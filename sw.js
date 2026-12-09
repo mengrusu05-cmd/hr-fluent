@@ -1,16 +1,16 @@
 const ROOT=new URL('./',self.location.href);
 if (!['/hr-fluent/','/hr-fluent-staging/','/hr-fluent-dev/'].includes(ROOT.pathname)) throw Error('Unsupported deployment path');
 const PREFIX='hrf-scope:'+encodeURIComponent(ROOT.pathname)+':';
-const CACHE=PREFIX+'hr-fluent-v18-2-2-release-20261128';
+const CACHE=PREFIX+'hr-fluent-v18-2-3-release-20261209';
 const HOME=new URL('index.html',ROOT).href;
-const CORE=['index.html','app-v18-2.js','update-v18-2.js','manifest.webmanifest','apple-touch-icon.png','hr-fluent-icon.svg','icon-192.png','icon-512.png'].map(x=>new URL(x,ROOT).href);
+const CORE=['index.html','app-v18-2.js?v=18.2.3','update-v18-2.js?v=18.2.3','manifest.webmanifest','apple-touch-icon.png','hr-fluent-icon.svg','icon-192.png','icon-512.png'].map(x=>new URL(x,ROOT).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(CACHE);
  await c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})));
  const h=await c.match(HOME);
  if(!h)throw Error('deployment incomplete');
  const html=await h.text();
- if(!html.includes('name="hr-fluent-build" content="18.2.2"')||!html.includes('name="hr-fluent-build-id" content="hr-fluent-v18-2-2-release-20261128"'))throw Error('deployment incomplete or build mismatch');
+ if(!html.includes('name="hr-fluent-build" content="18.2.3"')||!html.includes('name="hr-fluent-build-id" content="hr-fluent-v18-2-3-release-20261209"'))throw Error('deployment incomplete or build mismatch');
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
