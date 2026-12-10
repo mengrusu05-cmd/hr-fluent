@@ -1,0 +1,2 @@
+HR-Fluent-18.2.6: 5499 audio byte-for-byte SHA-256 checks passed. JS syntax passed. Chromium actual player test: word US/GB, Data URI, sentence, dialogue, independently embedded audio self-test; media currentTime advanced, zero HTTP audio requests, system TTS disabled in fixture. Actual full app startup, SW installation and iOS/Android devices not verified.
+Full original app UI with all audio banks injected into Chromium DOM, localStorage and URL mocked: Garden leave UK and US actual buttons both played and currentTime advanced; no iOS or deployed-server test.
