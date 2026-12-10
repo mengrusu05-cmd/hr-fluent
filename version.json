@@ -1,5 +1,5 @@
 {
-  "version": "18.2.3",
-  "build": "hr-fluent-v18-2-3-release-20261209",
+  "version": "18.2.4",
+  "build": "hr-fluent-v18-2-4-release-20261210",
   "notes": "修复闪卡误触、历史回看、词库搜索与发音播放；保留学习记录"
 }

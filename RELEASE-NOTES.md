@@ -63,3 +63,6 @@
 - Empty voice list: attempt locale-based native synthesis without explicit voice.
 - Speech errors no longer trigger toast; scene failures pause.
 - Ten Node checks and three JS syntax checks passed; real device audio not verified.
+
+## V18.2.4
+Speech startup watchdog, default voice retry and stale callback isolation. Device playback not verified.
