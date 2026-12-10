@@ -1,0 +1,8 @@
+V18.2.7 update validation
+PASS exact V18.2.5 updater in VM: recognizes new manifest + HTML, invokes save before refresh, emits hr_refresh=18.2.7 URL.
+PASS mismatched manifest/HTML blocks both automatic and manual update; explicit diagnostic.
+PASS current-version check and manual refresh in VM.
+PASS all 11 base64 banks match original V18.2.6 bank SHA-256 (all 5,499 clips preserved).
+PASS actual Chromium audio playback through original Garden leave UK/US UI buttons, using fixture with mocked origin/storage/network and real bank content; playback time advanced. No system TTS used.
+PASS JS syntax checks.
+NOT VERIFIED: deployed GitHub Pages endpoint, real SW installation and cross-version navigation (local HTTP blocked by browser admin policy), iOS/Android device playback, offline persistence. First bank load requires network. Audio quality unchanged.

@@ -66,3 +66,6 @@
 
 ## V18.2.4
 Speech startup watchdog, default voice retry and stale callback isolation. Device playback not verified.
+
+## V18.2.7
+Small HTML shell, versioned app scripts and split audio banks, network-first navigation and explicit deployment mismatch diagnostics. Preserve learning storage.
